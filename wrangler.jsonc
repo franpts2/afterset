@@ -27,7 +27,7 @@
         {
           "binding": "DB",
           "database_name": "afterset-preview",
-          "database_id": "REPLACE_WITH_PREVIEW_D1_DATABASE_ID",
+          "database_id": "6184c677-d941-4efb-b8e0-741cb41e3e98",
           "migrations_dir": "drizzle",
         },
       ],

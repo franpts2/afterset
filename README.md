@@ -1135,13 +1135,15 @@ pnpm db:migrate:production
 - The `preview` environment, deployed as a separate preview Worker and D1 database.
 - The `production` environment, deployed as a separate production Worker and D1 database.
 
-The checked-in D1 IDs are explicit `REPLACE_WITH_...` placeholders. No Cloudflare resources have been created and no account IDs, credentials, API tokens, or real resource identifiers are stored in the repository.
+The current Phase 0 preview is available at [afterset-preview.franciscaportugal2005.workers.dev](https://afterset-preview.franciscaportugal2005.workers.dev).
 
-Before the first authorized deployment:
+The preview environment uses the provisioned `afterset-preview` D1 database. Local and production D1 IDs remain explicit `REPLACE_WITH_...` placeholders. D1 database IDs are non-secret resource identifiers; account IDs, credentials, and API tokens remain outside the repository.
+
+Before the first production deployment:
 
 1. Authenticate Wrangler interactively or provide a scoped `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` outside the repository.
-2. Create separate `afterset-preview` and `afterset-production` D1 databases.
-3. Replace only the matching preview and production D1 placeholder IDs in `wrangler.jsonc`.
+2. Create the separate `afterset-production` D1 database.
+3. Replace only the production D1 placeholder ID in `wrangler.jsonc`.
 4. Run `pnpm typecheck` and the appropriate remote migration command.
 5. Deploy with `pnpm deploy:preview` or `pnpm deploy:production`.
 
