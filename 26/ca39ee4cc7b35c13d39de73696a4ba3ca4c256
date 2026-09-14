@@ -1,0 +1,25 @@
+src/app/components/privacy-indicator.tsx
+  s_6814bfaf1c4cff::t_41a3f76e84b758 21,32,37
+src/app/features/events/upcoming-events.tsx
+  s_6814bfaf1c4cff::t_d1bf8d46e75448 36,38,41,45,48-49,52,56,58,61,65-68,71-73
+src/app/features/memories/concert-memory.tsx
+  s_6814bfaf1c4cff::t_f182c807497136 8,10,13,17,20-21,27,31-39,41-51
+src/app/routes/home-route.tsx
+  s_6814bfaf1c4cff::t_9b0649205771ab 1,10-29,31-34,40,42
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.10",
+  "base_commit_sha": "26ca39ee4cc7b35c13d39de73696a4ba3ca4c256",
+  "prompts": {},
+  "sessions": {
+    "s_6814bfaf1c4cff": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_f607ccf1cffe0JFD1u5FHlYut5",
+        "model": "gpt-5.6-sol"
+      },
+      "human_author": "francisca <francisca@cloudflare.com>"
+    }
+  }
+}
