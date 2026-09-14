@@ -1,0 +1,27 @@
+drizzle/0000_luxuriant_puma.sql
+  s_6814bfaf1c4cff::t_e675dc3b80129c 1-140
+drizzle/meta/0000_snapshot.json
+  s_6814bfaf1c4cff::t_1d177547f6f9fe 1-813
+drizzle/meta/_journal.json
+  s_6814bfaf1c4cff::t_afd844aea85960 1-13
+tests/unit/database.test.ts
+  s_6814bfaf1c4cff::t_01ebdde2f374e5 1-215
+vitest.config.ts
+  s_6814bfaf1c4cff::t_7f527ace843d4e 1,5-26,28
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.10",
+  "base_commit_sha": "551e2349f2c911ed5d78b45cfe3af8ec17497994",
+  "prompts": {},
+  "sessions": {
+    "s_6814bfaf1c4cff": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_f607ccf1cffe0JFD1u5FHlYut5",
+        "model": "gpt-5.6-sol"
+      },
+      "human_author": "francisca <francisca@cloudflare.com>"
+    }
+  }
+}
