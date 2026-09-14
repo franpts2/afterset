@@ -8,7 +8,7 @@ The product treats a concert as more than a date on a calendar. An Afterset entr
 
 ## Project Status
 
-Afterset is currently in product planning and technical design. This document is the source of truth for the initial product scope and architecture. Implementation details may evolve as the first prototype is tested.
+Afterset is currently in product planning and technical design. Phase 0, the technical and visual foundation, is implemented as a responsive preview. Product features such as authentication, diary CRUD, uploads, festival scheduling, and social activity remain intentionally deferred. This document remains the source of truth for the initial product scope and architecture.
 
 ## Contents
 
@@ -39,6 +39,7 @@ Afterset is currently in product planning and technical design. This document is
 - [Planned Project Structure](#planned-project-structure)
 - [Engineering Principles](#engineering-principles)
 - [Key Decisions](#key-decisions)
+- [Development](#development)
 - [References](#references)
 
 ## Product Vision
@@ -1061,6 +1062,99 @@ The following decisions are accepted for the initial implementation:
 - Exact rating scale and whether ratings are visible independently of notes.
 - Whether users can create custom private events that never enter the public catalog.
 - Retention period for incomplete uploads and account export archives.
+
+## Development
+
+Phase 0 is a single Vite project that builds the React client and Hono Worker together for Cloudflare Workers with Static Assets. Local development runs both through the Cloudflare Vite plugin so Worker code executes in `workerd` rather than a Node.js API shim.
+
+### Prerequisites
+
+- Node.js 22 or later. CI currently uses Node.js 24.
+- pnpm 12.3.4, preferably enabled through Corepack.
+- A Cloudflare account is not required for local development or tests.
+
+### Installation
+
+```sh
+corepack enable
+pnpm install
+```
+
+Phase 0 requires no local environment variables. `APP_ENV` and the local D1 binding are declared in `wrangler.jsonc`; `.env.example` documents this empty baseline. Future local secrets belong in an ignored `.dev.vars` file and deployed secrets must use Wrangler secrets.
+
+### Local Development
+
+```sh
+pnpm dev
+```
+
+The application is available at the URL printed by Vite. The same origin serves the typed health endpoint at `/api/health`.
+
+To inspect the production build in the local Workers runtime:
+
+```sh
+pnpm build
+pnpm preview
+```
+
+### Quality Commands
+
+| Command | Purpose |
+| --- | --- |
+| `pnpm format` | Format supported project files with Prettier |
+| `pnpm format:check` | Verify formatting without writing files |
+| `pnpm lint` | Run ESLint across browser, Worker, tooling, and tests |
+| `pnpm typecheck` | Regenerate config-matched Worker types and check all TypeScript projects |
+| `pnpm test` | Run Worker unit tests in Cloudflare's Vitest integration |
+| `pnpm test:e2e` | Run Playwright smoke tests on desktop and mobile Chromium |
+| `pnpm build` | Build the Worker and hashed static client assets |
+
+Install the Playwright browser once on a new machine with `pnpm exec playwright install chromium`. CI uses `pnpm exec playwright install --with-deps chromium`.
+
+### D1 and Drizzle
+
+`drizzle.config.ts` targets D1's SQLite dialect and writes generated SQL to `drizzle/`. The Phase 0 schema is intentionally empty: domain tables will be introduced with the private diary work so event, festival, ownership, and privacy constraints are designed together rather than committed as a partial model.
+
+```sh
+pnpm db:generate
+pnpm db:migrate:local
+```
+
+The local command uses Wrangler's local D1 state under `.wrangler/` and does not contact Cloudflare. Preview and production migration scripts use remote, environment-specific databases:
+
+```sh
+pnpm db:migrate:preview
+pnpm db:migrate:production
+```
+
+### Cloudflare Environments
+
+`wrangler.jsonc` defines three isolated configurations:
+
+- The top-level `local` configuration for development and tests.
+- The `preview` environment, deployed as a separate preview Worker and D1 database.
+- The `production` environment, deployed as a separate production Worker and D1 database.
+
+The checked-in D1 IDs are explicit `REPLACE_WITH_...` placeholders. No Cloudflare resources have been created and no account IDs, credentials, API tokens, or real resource identifiers are stored in the repository.
+
+Before the first authorized deployment:
+
+1. Authenticate Wrangler interactively or provide a scoped `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` outside the repository.
+2. Create separate `afterset-preview` and `afterset-production` D1 databases.
+3. Replace only the matching preview and production D1 placeholder IDs in `wrangler.jsonc`.
+4. Run `pnpm typecheck` and the appropriate remote migration command.
+5. Deploy with `pnpm deploy:preview` or `pnpm deploy:production`.
+
+Deployment is deliberately absent from CI. `.github/workflows/ci.yml` performs formatting, linting, type checking, unit tests, build verification, and browser tests without requiring Cloudflare credentials or creating billable resources.
+
+### Foundation Decisions
+
+- Static assets and `/api/*` are deployed from one Worker project and share an origin.
+- SPA navigation falls back to `index.html`; `/api/*` explicitly runs the Worker first.
+- Cloudflare runtime and binding declarations are generated from `wrangler.jsonc` during type checking instead of maintaining handwritten runtime types.
+- Browser, Worker, Node tooling, Worker tests, and browser tests use separate TypeScript projects.
+- Frontend routes are lazy-loaded, and the global stylesheet contains only Tailwind imports, fonts, tokens, and essential defaults.
+- The dark Swiss-grid visual direction keeps the README palette and concert-poster typography while avoiding a generic dashboard or excessive neon treatment.
 
 ## References
 
