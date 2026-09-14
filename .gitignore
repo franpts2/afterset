@@ -4,6 +4,7 @@ test-results/
 playwright-report/
 coverage/
 *.tsbuildinfo
+worker-configuration.d.ts
 
 .wrangler/
 .dev.vars*

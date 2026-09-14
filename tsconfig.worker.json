@@ -18,7 +18,12 @@
     "paths": {
       "@/*": ["./src/*"]
     },
-    "types": ["@cloudflare/workers-types"]
+    "types": ["./worker-configuration.d.ts"]
   },
-  "include": ["src/worker/**/*.ts", "src/db/**/*.ts", "src/shared/**/*.ts"]
+  "include": [
+    "worker-configuration.d.ts",
+    "src/worker/**/*.ts",
+    "src/db/**/*.ts",
+    "src/shared/**/*.ts"
+  ]
 }

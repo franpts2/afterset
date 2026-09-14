@@ -10,16 +10,40 @@
   "vars": {
     "APP_ENV": "local",
   },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "afterset-local",
+      "database_id": "REPLACE_WITH_LOCAL_D1_DATABASE_ID",
+      "migrations_dir": "drizzle",
+    },
+  ],
   "env": {
     "preview": {
       "vars": {
         "APP_ENV": "preview",
       },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "afterset-preview",
+          "database_id": "REPLACE_WITH_PREVIEW_D1_DATABASE_ID",
+          "migrations_dir": "drizzle",
+        },
+      ],
     },
     "production": {
       "vars": {
         "APP_ENV": "production",
       },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "afterset-production",
+          "database_id": "REPLACE_WITH_PRODUCTION_D1_DATABASE_ID",
+          "migrations_dir": "drizzle",
+        },
+      ],
     },
   },
 }
