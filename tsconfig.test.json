@@ -11,7 +11,9 @@
   "include": [
     "worker-configuration.d.ts",
     "src/worker/**/*.ts",
+    "src/db/**/*.ts",
     "src/shared/**/*.ts",
+    "tests/setup/**/*.ts",
     "tests/unit/**/*.ts"
   ]
 }

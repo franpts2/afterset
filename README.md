@@ -8,7 +8,7 @@ The product treats a concert as more than a date on a calendar. An Afterset entr
 
 ## Project Status
 
-Afterset is currently in product planning and technical design. Phase 0, the technical and visual foundation, is implemented as a responsive preview. Product features such as authentication, diary CRUD, uploads, festival scheduling, and social activity remain intentionally deferred. This document remains the source of truth for the initial product scope and architecture.
+Afterset is currently in product planning and technical design. Phase 0, the technical and visual foundation, is implemented as a responsive preview. Phase 1 database foundations are underway; authentication, diary CRUD, uploads, festival scheduling, and social activity remain intentionally deferred. This document remains the source of truth for the initial product scope and architecture.
 
 ## Contents
 
@@ -1113,7 +1113,7 @@ Install the Playwright browser once on a new machine with `pnpm exec playwright 
 
 ### D1 and Drizzle
 
-`drizzle.config.ts` targets D1's SQLite dialect and writes generated SQL to `drizzle/`. The Phase 0 schema is intentionally empty: domain tables will be introduced with the private diary work so event, festival, ownership, and privacy constraints are designed together rather than committed as a partial model.
+`drizzle.config.ts` targets D1's SQLite dialect and writes generated SQL to `drizzle/`. The first Phase 1 schema defines Better Auth-compatible users, profiles, artists, venues, events, event artists, and personal event entries. D1 enforces decided status, visibility, ownership, uniqueness, normalization, and date-order rules. Ratings remain deferred until the open rating-scale decision is resolved.
 
 ```sh
 pnpm db:generate
