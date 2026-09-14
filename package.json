@@ -45,7 +45,7 @@
     "zod": "4.6.4"
   },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "1.54.6",
+    "@cloudflare/vite-plugin": "1.54.8",
     "@cloudflare/vitest-plugin": "1.1.8",
     "@eslint/js": "10.0.1",
     "@playwright/test": "1.63.0",
