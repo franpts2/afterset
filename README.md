@@ -600,7 +600,102 @@ R2 usage above the free storage allowance is comparatively inexpensive, but the 
 
 ## Data Model
 
-The exact schema will be managed through Drizzle migrations. The following model establishes the intended boundaries.
+The exact schema is managed through Drizzle migrations. The current Phase 1 foundation is represented below; the broader table that follows establishes the intended product boundaries.
+
+### Implemented Schema UML
+
+```mermaid
+classDiagram
+    direction LR
+
+    class users {
+        +text id PK
+        +text name
+        +text email UK
+        +boolean email_verified
+        +text image
+        +timestamp created_at
+        +timestamp updated_at
+    }
+
+    class profiles {
+        +text user_id PK, FK
+        +text username UK
+        +text display_name
+        +text biography
+        +text avatar_url
+        +visibility default_visibility
+        +timestamp created_at
+        +timestamp updated_at
+    }
+
+    class artists {
+        +text id PK
+        +text name
+        +text normalized_name
+        +text image_url
+        +timestamp created_at
+        +timestamp updated_at
+    }
+
+    class venues {
+        +text id PK
+        +text name
+        +text normalized_name
+        +text city
+        +text normalized_city
+        +text country_code
+        +text timezone
+        +timestamp created_at
+        +timestamp updated_at
+    }
+
+    class events {
+        +text id PK
+        +event_kind kind
+        +text title
+        +text normalized_title
+        +text venue_id FK
+        +timestamp starts_at
+        +timestamp ends_at
+        +text timezone
+        +text poster_url
+        +text created_by_user_id FK
+        +timestamp created_at
+        +timestamp updated_at
+    }
+
+    class event_artists {
+        +text event_id PK, FK
+        +text artist_id PK, FK
+        +artist_role role
+        +integer position
+    }
+
+    class user_events {
+        +text id PK
+        +text user_id FK
+        +text event_id FK
+        +entry_status status
+        +visibility visibility
+        +text notes
+        +text favorite_moment
+        +timestamp created_at
+        +timestamp updated_at
+    }
+
+    users "1" *-- "0..1" profiles : owns
+    users "1" *-- "0..*" user_events : records
+    users "0..1" <-- "0..*" events : created by
+    venues "0..1" <-- "0..*" events : hosts
+    events "1" *-- "0..*" event_artists : has
+    artists "1" <-- "0..*" event_artists : features
+    events "1" <-- "0..*" user_events : remembered in
+```
+
+`PK` denotes a primary key, `FK` a foreign key, and `UK` a unique key. `event_kind`, `artist_role`, `entry_status`, and `visibility` are text values constrained by D1 checks.
+
+### Planned Entities
 
 | Entity | Purpose |
 | --- | --- |
