@@ -1,0 +1,35 @@
+src/app/components/app-shell.tsx
+  s_6814bfaf1c4cff::t_52c40b59f69b95 1-147
+src/app/components/brand.tsx
+  s_6814bfaf1c4cff::t_009c188590f338 1-35
+src/app/components/privacy-indicator.tsx
+  s_6814bfaf1c4cff::t_3ef660dd6cc6a9 1-54
+src/app/features/events/upcoming-events.tsx
+  s_6814bfaf1c4cff::t_7d17dbab151cf5 1-103
+src/app/features/memories/concert-memory.tsx
+  s_6814bfaf1c4cff::t_be288af5bdd082 1-75
+src/app/routes/home-route.tsx
+  s_6814bfaf1c4cff::t_c5b84be14e2ec9 1-81
+src/app/routes/secondary-routes.tsx
+  s_6814bfaf1c4cff::t_dea107b3c2bb48 1-141
+src/components/ui/button.tsx
+  s_6814bfaf1c4cff::t_c31a0ad384f8d1 8,13,15,19,21-22
+src/components/ui/skeleton.tsx
+  s_6814bfaf1c4cff::t_04c43218146faa 9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.10",
+  "base_commit_sha": "4a60fde78e360eaa298ef9d75d52f24088098b52",
+  "prompts": {},
+  "sessions": {
+    "s_6814bfaf1c4cff": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_f607ccf1cffe0JFD1u5FHlYut5",
+        "model": "gpt-5.6-sol"
+      },
+      "human_author": "francisca <francisca@cloudflare.com>"
+    }
+  }
+}
