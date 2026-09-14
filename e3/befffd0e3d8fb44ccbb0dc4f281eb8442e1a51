@@ -1,0 +1,23 @@
+package.json
+  s_6814bfaf1c4cff::t_5e9a036cf22b66 1-52
+pnpm-lock.yaml
+  s_6814bfaf1c4cff::t_fcd41d0e1fd1a9 1-2801
+wrangler.jsonc
+  s_6814bfaf1c4cff::t_1e627a3cbe40c1 1-25
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.10",
+  "base_commit_sha": "e3befffd0e3d8fb44ccbb0dc4f281eb8442e1a51",
+  "prompts": {},
+  "sessions": {
+    "s_6814bfaf1c4cff": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_f607ccf1cffe0JFD1u5FHlYut5",
+        "model": "gpt-5.6-sol"
+      },
+      "human_author": "francisca <francisca@cloudflare.com>"
+    }
+  }
+}
