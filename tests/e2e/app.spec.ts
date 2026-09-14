@@ -1,0 +1,59 @@
+import { expect, test } from "@playwright/test";
+
+test("renders the archive preview without horizontal overflow", async ({
+  page,
+}) => {
+  await page.goto("/");
+
+  await expect(page).toHaveTitle(/Afterset/);
+  await expect(
+    page.getByRole("heading", {
+      level: 1,
+      name: "LIVE MUSIC, FILED BY NIGHT.",
+    }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "ON YOUR CALENDAR" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "A NIGHT WORTH KEEPING" }),
+  ).toBeVisible();
+  await expect(
+    page.locator('[aria-label="Visibility: Only you"]'),
+  ).toBeVisible();
+  await expect(
+    page.locator('[aria-label="Visibility: Followers"]').first(),
+  ).toBeVisible();
+
+  const hasHorizontalOverflow = await page.evaluate(
+    () =>
+      document.documentElement.scrollWidth >
+      document.documentElement.clientWidth,
+  );
+  expect(hasHorizontalOverflow).toBe(false);
+});
+
+test("supports client routes, SPA fallback, and the Worker API", async ({
+  page,
+  request,
+}) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "Explore" }).click();
+  await expect(
+    page.getByRole("heading", { level: 1, name: "NOTHING ON THE BILL YET" }),
+  ).toBeVisible();
+
+  await page.goto("/not-on-the-setlist");
+  await expect(
+    page.getByRole("heading", { level: 1, name: "LOST AFTER THE ENCORE" }),
+  ).toBeVisible();
+
+  const response = await request.get("/api/health");
+  expect(response.status()).toBe(200);
+  expect(response.headers()["cache-control"]).toBe("no-store");
+  expect(await response.json()).toMatchObject({
+    status: "ok",
+    service: "afterset-api",
+    environment: "local",
+  });
+});
