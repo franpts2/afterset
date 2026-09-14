@@ -1,0 +1,21 @@
+package.json
+  s_6814bfaf1c4cff::t_0e47cda259c98a 48
+pnpm-lock.yaml
+  s_6814bfaf1c4cff::t_ea95687b6b4c59 156-157,313-314,318,2629,2631-2632,2635,2639
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.10",
+  "base_commit_sha": "5d0b1b802e05308a38d8d219144a5767383d1fb3",
+  "prompts": {},
+  "sessions": {
+    "s_6814bfaf1c4cff": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_f607ccf1cffe0JFD1u5FHlYut5",
+        "model": "gpt-5.6-sol"
+      },
+      "human_author": "francisca <francisca@cloudflare.com>"
+    }
+  }
+}
