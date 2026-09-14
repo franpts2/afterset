@@ -5,21 +5,21 @@ import type { ButtonHTMLAttributes } from "react";
 import { cn } from "@/app/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex shrink-0 items-center justify-center gap-2 rounded-md font-sans text-sm font-semibold tracking-poster uppercase transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex shrink-0 items-center justify-center gap-2 rounded-none border font-sans text-sm font-semibold tracking-poster uppercase transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
         default:
-          "bg-primary text-primary-foreground shadow-stage hover:bg-violet/90",
+          "border-primary bg-primary text-primary-foreground hover:border-foreground hover:bg-foreground",
         destructive:
-          "bg-destructive text-white hover:bg-destructive/90 focus-visible:ring-destructive",
+          "border-destructive bg-destructive text-white hover:bg-foreground hover:text-background focus-visible:ring-destructive",
         outline:
           "border border-border bg-transparent text-foreground hover:border-muted-foreground hover:bg-surface-strong",
         secondary:
-          "bg-secondary text-secondary-foreground hover:bg-secondary/80",
+          "border-secondary bg-secondary text-secondary-foreground hover:border-foreground hover:bg-foreground hover:text-background",
         ghost:
-          "text-muted-foreground hover:bg-accent hover:text-accent-foreground",
-        link: "h-auto text-foreground underline-offset-4 hover:text-violet hover:underline",
+          "border-transparent text-muted-foreground hover:border-border hover:bg-accent hover:text-accent-foreground",
+        link: "h-auto border-transparent text-foreground underline-offset-4 hover:text-violet hover:underline",
       },
       size: {
         default: "h-11 px-5 py-2",

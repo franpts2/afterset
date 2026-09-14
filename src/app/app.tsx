@@ -1,6 +1,8 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter } from "react-router-dom";
 
+import { AppRouter } from "@/app/app-router";
+
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
@@ -14,10 +16,7 @@ export function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>
-        <main>
-          <h1>Afterset</h1>
-          <p>Your live music, remembered.</p>
-        </main>
+        <AppRouter />
       </BrowserRouter>
     </QueryClientProvider>
   );

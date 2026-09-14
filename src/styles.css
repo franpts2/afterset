@@ -31,10 +31,12 @@
   --color-amber: var(--amber);
   --color-danger: var(--danger);
   --font-display: "Barlow Condensed", sans-serif;
-  --font-sans: "Inter", sans-serif;
+  --font-sans: "Inter Variable", sans-serif;
   --tracking-poster: 0.08em;
   --tracking-setlist: 0.14em;
-  --shadow-stage: 0 0 24px color-mix(in srgb, var(--violet) 22%, transparent);
+  --text-hero: clamp(4.75rem, 12vw, 10.5rem);
+  --text-hero--line-height: 0.78;
+  --text-hero--letter-spacing: -0.035em;
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
