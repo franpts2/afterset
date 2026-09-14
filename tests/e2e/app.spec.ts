@@ -9,14 +9,14 @@ test("renders the archive preview without horizontal overflow", async ({
   await expect(
     page.getByRole("heading", {
       level: 1,
-      name: "LIVE MUSIC, FILED BY NIGHT.",
+      name: /live music, filed by night\./i,
     }),
   ).toBeVisible();
   await expect(
-    page.getByRole("heading", { name: "ON YOUR CALENDAR" }),
+    page.getByRole("heading", { name: /on your calendar/i }),
   ).toBeVisible();
   await expect(
-    page.getByRole("heading", { name: "A NIGHT WORTH KEEPING" }),
+    page.getByRole("heading", { name: /a night worth keeping/i }),
   ).toBeVisible();
   await expect(
     page.locator('[aria-label="Visibility: Only you"]'),
@@ -40,12 +40,12 @@ test("supports client routes, SPA fallback, and the Worker API", async ({
   await page.goto("/");
   await page.getByRole("link", { name: "Explore" }).click();
   await expect(
-    page.getByRole("heading", { level: 1, name: "NOTHING ON THE BILL YET" }),
+    page.getByRole("heading", { level: 1, name: /nothing on the bill yet/i }),
   ).toBeVisible();
 
   await page.goto("/not-on-the-setlist");
   await expect(
-    page.getByRole("heading", { level: 1, name: "LOST AFTER THE ENCORE" }),
+    page.getByRole("heading", { level: 1, name: /lost after the encore/i }),
   ).toBeVisible();
 
   const response = await request.get("/api/health");

@@ -1,5 +1,3 @@
-import { CalendarDays, Clock3, MapPin } from "lucide-react";
-
 import { PrivacyIndicator } from "@/app/components/privacy-indicator";
 
 const upcomingEvents = [
@@ -35,63 +33,44 @@ export function UpcomingEvents() {
   return (
     <section
       aria-labelledby="upcoming-heading"
-      className="border-border border-t"
+      className="border-border border-t py-16 sm:py-20"
     >
-      <div className="grid gap-5 py-6 md:grid-cols-12 md:items-end md:py-8">
-        <p className="tracking-setlist text-amber text-xs font-semibold uppercase md:col-span-2">
-          01 / Upcoming
-        </p>
+      <div className="flex items-end justify-between gap-6">
         <h2
           id="upcoming-heading"
-          className="font-display text-5xl leading-none font-bold uppercase md:col-span-7 md:text-6xl"
+          className="font-display text-4xl leading-none font-semibold sm:text-5xl"
         >
           On your calendar
         </h2>
-        <p className="text-muted-foreground flex items-center gap-2 text-xs md:col-span-3 md:justify-end">
-          <CalendarDays className="size-4" aria-hidden="true" />
-          Preview data
-        </p>
+        <p className="text-muted-foreground hidden text-sm sm:block">2 plans</p>
       </div>
 
-      <div>
-        {upcomingEvents.map((event, index) => (
+      <div className="border-border mt-8 divide-y border-y">
+        {upcomingEvents.map((event) => (
           <article
             key={event.id}
-            className="group border-border hover:bg-surface grid border-t transition-colors motion-reduce:transition-none sm:grid-cols-[7rem_minmax(0,1fr)] lg:grid-cols-[8rem_minmax(0,1fr)_16rem_10rem]"
+            className="grid grid-cols-[4.5rem_minmax(0,1fr)] gap-x-4 py-6 sm:grid-cols-[5rem_minmax(0,1fr)_auto] sm:items-center sm:gap-x-6"
           >
             <time
               dateTime={event.dateTime}
-              className="border-border flex items-baseline gap-2 border-r p-4 sm:block sm:p-5 lg:p-6"
+              className="row-span-2 flex flex-col"
             >
-              <span className="font-display text-5xl leading-none font-bold sm:text-6xl">
+              <span className="font-display text-3xl leading-none font-semibold">
                 {event.date}
               </span>
-              <span className="tracking-poster text-amber text-xs font-semibold sm:mt-2 sm:block">
+              <span className="text-muted-foreground mt-1 text-xs">
                 {event.month} {event.year}
               </span>
             </time>
-            <div className="min-w-0 p-4 sm:p-5 lg:p-6">
-              <p className="tracking-poster text-muted-foreground text-xs font-semibold uppercase">
-                {String(index + 1).padStart(2, "0")} / {event.status}
+            <div className="min-w-0">
+              <h3 className="text-lg font-medium sm:text-xl">{event.artist}</h3>
+              <p className="text-muted-foreground mt-1 text-sm">
+                {event.venue}, {event.city} · {event.detail}
               </p>
-              <h3 className="font-display mt-2 text-3xl leading-none font-semibold uppercase sm:text-4xl">
-                {event.artist}
-              </h3>
             </div>
-            <div className="border-border text-muted-foreground col-span-2 flex flex-col justify-center border-t p-4 text-sm sm:col-span-1 sm:col-start-2 sm:border-t-0 sm:pt-0 lg:col-start-auto lg:border-l lg:px-6 lg:py-5">
-              <span className="text-foreground flex items-center gap-2">
-                <MapPin className="text-amber size-3.5" aria-hidden="true" />
-                {event.venue}
-              </span>
-              <span className="mt-1 pl-5.5">{event.city}</span>
-              <span className="mt-2 flex items-center gap-2 text-xs">
-                <Clock3 className="size-3.5" aria-hidden="true" />
-                {event.detail}
-              </span>
-            </div>
-            <div className="border-border col-span-2 flex items-center justify-between border-t p-4 sm:col-span-1 sm:col-start-2 lg:col-start-auto lg:justify-end lg:border-t-0 lg:border-l lg:p-6">
-              <span className="text-muted-foreground text-xs lg:hidden">
-                Audience
+            <div className="col-start-2 mt-3 flex items-center gap-3 sm:col-start-3 sm:row-span-2 sm:row-start-1 sm:mt-0">
+              <span className="text-muted-foreground text-xs">
+                {event.status}
               </span>
               <PrivacyIndicator visibility={event.visibility} />
             </div>

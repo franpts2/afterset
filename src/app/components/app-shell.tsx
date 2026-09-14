@@ -16,7 +16,7 @@ function DesktopNavigation() {
   return (
     <nav
       aria-label="Primary navigation"
-      className="hidden items-stretch md:flex"
+      className="hidden items-center gap-1 md:flex"
     >
       {navigation.map(({ label, to, end }) => (
         <NavLink
@@ -25,16 +25,15 @@ function DesktopNavigation() {
           end={end}
           className={({ isActive }) =>
             cn(
-              "border-border tracking-poster text-muted-foreground hover:bg-surface hover:text-foreground focus-visible:ring-ring relative flex min-h-20 items-center border-l px-5 text-xs font-semibold uppercase transition-colors outline-none focus-visible:z-10 focus-visible:ring-2 motion-reduce:transition-none lg:px-7",
-              isActive &&
-                "bg-surface text-foreground after:bg-violet after:absolute after:right-5 after:bottom-0 after:left-5 after:h-0.5",
+              "text-muted-foreground hover:bg-surface hover:text-foreground focus-visible:ring-ring flex h-10 items-center rounded-md px-3 text-sm transition-colors outline-none focus-visible:ring-2 motion-reduce:transition-none",
+              isActive && "bg-surface text-foreground",
             )
           }
         >
           {label}
         </NavLink>
       ))}
-      <Button asChild className="min-h-20 border-y-0 border-r-0 px-6">
+      <Button asChild size="sm" className="ml-2">
         <NavLink to="/new">
           <Plus aria-hidden="true" />
           Log a show
@@ -48,7 +47,7 @@ function MobileNavigation() {
   return (
     <nav
       aria-label="Primary navigation"
-      className="border-border bg-background fixed inset-x-0 bottom-0 z-40 border-t px-2 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] md:hidden"
+      className="border-border bg-background/95 fixed inset-x-0 bottom-0 z-40 border-t px-2 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur-xl md:hidden"
     >
       <ul className="grid grid-cols-5">
         {navigation.slice(0, 2).map(({ label, to, icon: Icon, end }) => (
@@ -63,7 +62,7 @@ function MobileNavigation() {
         <li className="flex justify-center">
           <NavLink
             to="/new"
-            className="bg-violet text-background focus-visible:ring-ring focus-visible:ring-offset-background grid min-h-12 min-w-12 place-items-center outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
+            className="bg-foreground text-background focus-visible:ring-ring focus-visible:ring-offset-background grid min-h-12 min-w-12 place-items-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
             aria-label="Log a show"
           >
             <Plus className="size-5" aria-hidden="true" />
@@ -105,7 +104,7 @@ function MobileNavigationItem({
         {({ isActive }) => (
           <>
             <Icon
-              className={cn("size-4", isActive && "text-violet")}
+              className={cn("size-4", isActive && "text-foreground")}
               aria-hidden="true"
             />
             <span>{label}</span>
@@ -125,13 +124,10 @@ export function AppShell() {
       >
         Skip to content
       </a>
-      <header className="border-border bg-background/95 sticky top-0 z-30 border-b backdrop-blur-xl">
-        <div className="mx-auto flex h-16 max-w-screen-2xl items-center justify-between px-4 sm:px-6 md:h-20 md:pr-0 lg:pl-8">
-          <Brand compact={false} />
+      <header className="border-border bg-background/90 sticky top-0 z-30 border-b backdrop-blur-xl">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
+          <Brand />
           <DesktopNavigation />
-          <span className="tracking-poster text-muted-foreground text-xs font-semibold uppercase md:hidden">
-            Private archive
-          </span>
         </div>
       </header>
       <main

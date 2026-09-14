@@ -32,11 +32,11 @@
   --color-danger: var(--danger);
   --font-display: "Barlow Condensed", sans-serif;
   --font-sans: "Inter Variable", sans-serif;
-  --tracking-poster: 0.08em;
-  --tracking-setlist: 0.14em;
-  --text-hero: clamp(4.75rem, 12vw, 10.5rem);
-  --text-hero--line-height: 0.78;
-  --text-hero--letter-spacing: -0.035em;
+  --tracking-poster: 0.04em;
+  --tracking-setlist: 0.08em;
+  --text-hero: clamp(3.75rem, 9vw, 7.5rem);
+  --text-hero--line-height: 0.9;
+  --text-hero--letter-spacing: -0.025em;
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -46,14 +46,14 @@
 
 :root {
   color-scheme: dark;
-  --radius: 0.5rem;
-  --background: #090a0f;
-  --surface: #141622;
-  --surface-strong: #1c1f2e;
-  --foreground: #f4f1ea;
-  --muted: #9699aa;
-  --border: #292c3c;
-  --violet: #8b5cf6;
+  --radius: 0.625rem;
+  --background: #0b0c10;
+  --surface: #14151a;
+  --surface-strong: #1a1b21;
+  --foreground: #f2f0eb;
+  --muted: #91939d;
+  --border: #25262d;
+  --violet: #a18bf5;
   --magenta: #ec4899;
   --amber: #f5b942;
   --danger: #ef4444;

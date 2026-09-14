@@ -1154,7 +1154,7 @@ Deployment is deliberately absent from CI. `.github/workflows/ci.yml` performs f
 - Cloudflare runtime and binding declarations are generated from `wrangler.jsonc` during type checking instead of maintaining handwritten runtime types.
 - Browser, Worker, Node tooling, Worker tests, and browser tests use separate TypeScript projects.
 - Frontend routes are lazy-loaded, and the global stylesheet contains only Tailwind imports, fonts, tokens, and essential defaults.
-- The dark Swiss-grid visual direction keeps the README palette and concert-poster typography while avoiding a generic dashboard or excessive neon treatment.
+- The restrained dark visual direction uses quiet surfaces, one primary accent, generous spacing, and concert-poster typography only where it adds hierarchy.
 
 ## References
 
