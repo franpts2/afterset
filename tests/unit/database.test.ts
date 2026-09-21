@@ -2,13 +2,16 @@ import { env } from "cloudflare:workers";
 import { beforeEach, describe, expect, it } from "vitest";
 
 const expectedTables = [
+  "accounts",
   "artists",
   "event_artists",
   "events",
   "profiles",
+  "sessions",
   "user_events",
   "users",
   "venues",
+  "verifications",
 ];
 
 async function insertCatalogFixture() {
@@ -58,6 +61,9 @@ async function insertCatalogFixture() {
 describe("database schema", () => {
   beforeEach(async () => {
     await env.DB.batch([
+      env.DB.prepare("DELETE FROM sessions"),
+      env.DB.prepare("DELETE FROM accounts"),
+      env.DB.prepare("DELETE FROM verifications"),
       env.DB.prepare("DELETE FROM user_events"),
       env.DB.prepare("DELETE FROM event_artists"),
       env.DB.prepare("DELETE FROM events"),
@@ -186,13 +192,47 @@ describe("database schema", () => {
     expect(count).toBe(2);
   });
 
+  it("rejects duplicate provider account identities", async () => {
+    await env.DB.prepare(
+      "INSERT INTO users (id, name, email) VALUES (?, ?, ?), (?, ?, ?)",
+    )
+      .bind(
+        "user-1",
+        "Francisca",
+        "francisca@example.com",
+        "user-2",
+        "Someone Else",
+        "someone@example.com",
+      )
+      .run();
+    await env.DB.prepare(
+      "INSERT INTO accounts (id, account_id, provider_id, user_id) VALUES (?, ?, ?, ?)",
+    )
+      .bind("account-1", "google-user-1", "google", "user-1")
+      .run();
+
+    await expect(
+      env.DB.prepare(
+        "INSERT INTO accounts (id, account_id, provider_id, user_id) VALUES (?, ?, ?, ?)",
+      )
+        .bind("account-2", "google-user-1", "google", "user-2")
+        .run(),
+    ).rejects.toThrow(/UNIQUE constraint failed/);
+  });
+
   it("cascades private data while preserving shared catalog events", async () => {
     await insertCatalogFixture();
-    await env.DB.prepare(
-      "INSERT INTO user_events (id, user_id, event_id, status) VALUES (?, ?, ?, ?)",
-    )
-      .bind("entry-1", "user-1", "event-1", "attended")
-      .run();
+    await env.DB.batch([
+      env.DB.prepare(
+        "INSERT INTO user_events (id, user_id, event_id, status) VALUES (?, ?, ?, ?)",
+      ).bind("entry-1", "user-1", "event-1", "attended"),
+      env.DB.prepare(
+        "INSERT INTO accounts (id, account_id, provider_id, user_id) VALUES (?, ?, ?, ?)",
+      ).bind("account-1", "google-user-1", "google", "user-1"),
+      env.DB.prepare(
+        "INSERT INTO sessions (id, expires_at, token, user_id) VALUES (?, ?, ?, ?)",
+      ).bind("session-1", Date.now() + 60_000, "session-token-1", "user-1"),
+    ]);
 
     await env.DB.prepare("DELETE FROM users WHERE id = ?").bind("user-1").run();
 
@@ -202,6 +242,12 @@ describe("database schema", () => {
     const entryCount = await env.DB.prepare(
       "SELECT count(*) AS count FROM user_events",
     ).first<number>("count");
+    const accountCount = await env.DB.prepare(
+      "SELECT count(*) AS count FROM accounts",
+    ).first<number>("count");
+    const sessionCount = await env.DB.prepare(
+      "SELECT count(*) AS count FROM sessions",
+    ).first<number>("count");
     const event = await env.DB.prepare(
       "SELECT created_by_user_id AS createdByUserId FROM events WHERE id = ?",
     )
@@ -210,6 +256,8 @@ describe("database schema", () => {
 
     expect(profileCount).toBe(0);
     expect(entryCount).toBe(0);
+    expect(accountCount).toBe(0);
+    expect(sessionCount).toBe(0);
     expect(event).toEqual({ createdByUserId: null });
   });
 });

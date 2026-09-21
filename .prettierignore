@@ -4,4 +4,4 @@ playwright-report/
 test-results/
 worker-configuration.d.ts
 pnpm-lock.yaml
-README.md
+PRODUCT_SPECIFICATION.md

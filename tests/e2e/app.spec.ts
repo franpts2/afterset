@@ -57,3 +57,31 @@ test("supports client routes, SPA fallback, and the Worker API", async ({
     environment: "local",
   });
 });
+
+test("guards private routes while signed out", async ({ page }) => {
+  await page.route("**/api/auth/get-session", (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: "null",
+    }),
+  );
+  await page.route("**/api/auth/providers", (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({ google: false }),
+    }),
+  );
+
+  await page.goto("/new");
+
+  await expect(
+    page.getByRole("heading", { level: 1, name: /sign in to continue/i }),
+  ).toBeVisible();
+  await expect(
+    page
+      .locator("#main-content")
+      .getByRole("button", { name: /google sign-in is not configured/i }),
+  ).toBeDisabled();
+});

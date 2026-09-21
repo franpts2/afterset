@@ -12,7 +12,14 @@ export default defineConfig(async () => {
       cloudflareTest({
         wrangler: { configPath: "./wrangler.jsonc" },
         miniflare: {
-          bindings: { TEST_MIGRATIONS: migrations },
+          bindings: {
+            TEST_MIGRATIONS: migrations,
+            BETTER_AUTH_URL: "http://localhost",
+            BETTER_AUTH_SECRET:
+              "afterset-test-secret-that-is-long-enough-for-better-auth",
+            GOOGLE_CLIENT_ID: "test-google-client-id",
+            GOOGLE_CLIENT_SECRET: "test-google-client-secret",
+          },
         },
       }),
     ],

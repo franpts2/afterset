@@ -1,7 +1,9 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
+  "account_id": "8c6c4cdbfb041f1962b8d17b119db3ae",
   "name": "afterset",
   "compatibility_date": "2026-09-14",
+  "compatibility_flags": ["nodejs_compat"],
   "main": "./src/worker/index.ts",
   "assets": {
     "not_found_handling": "single-page-application",
@@ -22,6 +24,7 @@
     "preview": {
       "vars": {
         "APP_ENV": "preview",
+        "BETTER_AUTH_URL": "https://afterset-preview.franciscaportugal2005.workers.dev",
       },
       "d1_databases": [
         {

@@ -2,6 +2,7 @@ import { lazy, Suspense } from "react";
 import { Route, Routes } from "react-router-dom";
 
 import { AppShell } from "@/app/components/app-shell";
+import { RequireSession } from "@/app/components/require-session";
 import { RouteLoading } from "@/app/components/route-loading";
 
 const HomeRoute = lazy(() => import("@/app/routes/home-route"));
@@ -38,9 +39,11 @@ export function AppRouter() {
         <Route element={<AppShell />}>
           <Route index element={<HomeRoute />} />
           <Route path="explore" element={<ExploreRoute />} />
-          <Route path="vault" element={<VaultRoute />} />
-          <Route path="profile" element={<ProfileRoute />} />
-          <Route path="new" element={<NewEntryRoute />} />
+          <Route element={<RequireSession />}>
+            <Route path="vault" element={<VaultRoute />} />
+            <Route path="profile" element={<ProfileRoute />} />
+            <Route path="new" element={<NewEntryRoute />} />
+          </Route>
           <Route path="*" element={<NotFoundRoute />} />
         </Route>
       </Routes>

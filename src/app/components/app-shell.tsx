@@ -2,6 +2,7 @@ import { Archive, Compass, House, Plus, UserRound } from "lucide-react";
 import { NavLink, Outlet } from "react-router-dom";
 
 import { Brand } from "@/app/components/brand";
+import { SessionControl } from "@/app/components/session-control";
 import { cn } from "@/app/lib/utils";
 import { Button } from "@/components/ui/button";
 
@@ -127,7 +128,10 @@ export function AppShell() {
       <header className="border-border bg-background/90 sticky top-0 z-30 border-b backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <Brand />
-          <DesktopNavigation />
+          <div className="flex items-center gap-2">
+            <DesktopNavigation />
+            <SessionControl />
+          </div>
         </div>
       </header>
       <main
