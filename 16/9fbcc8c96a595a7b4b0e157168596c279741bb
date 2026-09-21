@@ -1,0 +1,37 @@
+drizzle/0001_clammy_donald_blake.sql
+  s_6814bfaf1c4cff::t_39cd3a774ae8ed 1-42
+drizzle/0002_nasty_bill_hollister.sql
+  s_6814bfaf1c4cff::t_894015dd7b2f67 1
+drizzle/meta/0001_snapshot.json
+  s_6814bfaf1c4cff::t_123f9ff8629544 1-1081
+drizzle/meta/0002_snapshot.json
+  s_6814bfaf1c4cff::t_c910535a092d8e 1-1086
+drizzle/meta/_journal.json
+  s_6814bfaf1c4cff::t_d984a2700d8a0d 11-24
+pnpm-lock.yaml
+  s_6814bfaf1c4cff::t_4947ca0fc4c648 112-114,127-129,138,300-381,1162-1173,1576-1645,1707-1709,2013-2015,2042-2045,2233-2236,2401-2403,2419-2421,2799-2855,3356-3361,3702-3739,3796-3797,3807-3809,4076-4077,4094-4095,4249-4250,4356-4357,4366-4367
+src/app/components/require-session.tsx
+  s_6814bfaf1c4cff::t_2c582eea95779b 1-40
+src/shared/schemas/auth.ts
+  s_6814bfaf1c4cff::t_e4ecd2b8f8cf20 1-7
+src/worker/app.ts
+  s_6814bfaf1c4cff::t_214a2d5f6b887d 3,5-10,12,14-16,18-46,48-56
+tests/unit/worker.test.ts
+  s_6814bfaf1c4cff::t_d75eca4287de2b 1,4,6,10,24,35-107
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.10",
+  "base_commit_sha": "169fbcc8c96a595a7b4b0e157168596c279741bb",
+  "prompts": {},
+  "sessions": {
+    "s_6814bfaf1c4cff": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_f607ccf1cffe0JFD1u5FHlYut5",
+        "model": "gpt-5.6-sol"
+      },
+      "human_author": "francisca <francisca@cloudflare.com>"
+    }
+  }
+}
